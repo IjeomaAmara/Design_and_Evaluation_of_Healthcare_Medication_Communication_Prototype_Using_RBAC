@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block body %}
+<div class="shell">
+  <header class="topbar">
+    <div>
+      <h1>Secure Medication Communication Prototype</h1>
+      <p>Role-aware dashboard for medication communication</p>
+    </div>
+    <div class="user-pill">{{ current_user.full_name }} · {{ current_user.role }}</div>
+  </header>
+  <main class="dashboard-grid">
+    <section class="panel panel-light wide">
+      <h2>Open medication communication cases</h2>
+      <table class="case-table">
+        <thead>
+          <tr><th>Alias</th><th>Ward</th><th>Risk</th><th>Status</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+          {% for case in cases %}
+          <tr>
+            <td>{{ case.patient_alias }}</td>
+            <td>{{ case.ward }}</td>
+            <td>{{ case.risk_level }}</td>
+            <td><span class="status">{{ case.status }}</span></td>
+            <td><a class="btn btn-secondary" href="{{ url_for('case_view', case_id=case.id) }}">Open case</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+    <section class="panel panel-light sidebar">
+      <h2>Role permissions</h2>
+      <ul class="bullet-list">
+        {% for permission in current_user.permissions %}
+        <li>{{ permission }}</li>
+        {% endfor %}
+      </ul>
+      {% if 'audit.view' in current_user.permissions %}
+        <a class="btn btn-primary" href="{{ url_for('audit_view') }}">Open audit trail</a>
+      {% endif %}
+      <a class="btn btn-secondary" href="{{ url_for('logout') }}">Sign out</a>
+    </section>
+  </main>
+</div>
+{% endblock %}

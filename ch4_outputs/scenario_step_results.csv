@@ -1,0 +1,15 @@
+scenario,role,action,endpoint,status_code,elapsed_ms,outcome
+Discharge planning,Prescriber,view_dashboard,/dashboard,200,17.452,success
+Discharge planning,Prescriber,view_case,/case/1,200,19.055,success
+Discharge planning,Prescriber,reply_thread,/case/1/message,302,6.23,success
+Discharge planning,Prescriber,propose_change,/case/1/propose,302,6.478,success
+Discharge planning,Pharmacist,view_case,/case/1,200,7.129,success
+Discharge planning,Pharmacist,approve_change,/case/1/approve,302,5.154,success
+Medication reconciliation,Nurse,view_dashboard,/dashboard,200,5.522,success
+Medication reconciliation,Nurse,view_case,/case/1,200,7.502,success
+Medication reconciliation,Nurse,reply_thread,/case/1/message,302,5.999,success
+Medication reconciliation,Nurse,acknowledge_change,/case/1/acknowledge,302,4.091,success
+Medication reconciliation,Nurse,unauthorised_approve_attempt,/case/1/approve,403,7.127,blocked
+Governance and traceability,Administrator,view_dashboard,/dashboard,200,5.794,success
+Governance and traceability,Administrator,view_audit,/audit,200,10.311,success
+Governance and traceability,Nurse,unauthorised_audit_attempt,/audit,403,11.941,blocked

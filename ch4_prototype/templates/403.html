@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block body %}
+<div class="shell centered">
+  <section class="panel panel-light small-card">
+    <h1>Access denied</h1>
+    <p>This action is blocked because the current role does not hold the required permission.</p>
+    <a class="btn btn-primary" href="{{ url_for('dashboard') }}">Return to dashboard</a>
+  </section>
+</div>
+{% endblock %}

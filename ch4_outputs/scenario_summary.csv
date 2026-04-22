@@ -1,0 +1,4 @@
+Scenario,tasks,success_count,blocked_count,completion_rate,mean_elapsed_ms
+Discharge planning,6.0,6.0,0.0,100.0,10.25
+Governance and traceability,3.0,2.0,1.0,66.7,9.349
+Medication reconciliation,5.0,4.0,1.0,80.0,6.048

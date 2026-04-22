@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block body %}
+<div class="shell">
+  <header class="topbar">
+    <div>
+      <h1>Secure Medication Communication Prototype</h1>
+      <p>Preview of administrator audit dashboard</p>
+    </div>
+    <div class="user-pill">{{ current_user.full_name }} · {{ current_user.role }}</div>
+  </header>
+  <section class="case-header">
+    <div>
+      <h2>Administrative audit trail</h2>
+      <p class="muted">Chronological evidence of authentication, authorisation and clinical communication actions</p>
+    </div>
+    <div class="trace-banner">Traceability active</div>
+  </section>
+  <section class="panel panel-light wide">
+    <table class="case-table">
+      <thead>
+        <tr><th>Timestamp</th><th>User</th><th>Role</th><th>Action</th><th>Target</th><th>Outcome</th></tr>
+      </thead>
+      <tbody>
+        {% for event in events %}
+        <tr>
+          <td>{{ event.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+          <td>{{ event.username }}</td>
+          <td>{{ event.role }}</td>
+          <td>{{ event.action }}</td>
+          <td>{{ event.target }}</td>
+          <td>{{ event.outcome }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+</div>
+{% endblock %}

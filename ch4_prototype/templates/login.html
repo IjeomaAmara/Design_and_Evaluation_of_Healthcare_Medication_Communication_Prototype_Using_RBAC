@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block body %}
+<div class="page login-page">
+  <section class="panel panel-dark hero-panel">
+    <h1>Secure Medication Communication Prototype</h1>
+    <p class="lead">A role-aware web application for structured, auditable medication communication in healthcare teams.</p>
+    <div class="feature-box">
+      <h3>Confidentiality by design</h3>
+      <p>Role-based access prevents inappropriate disclosure of medication information.</p>
+    </div>
+    <div class="feature-box">
+      <h3>Clinical accountability</h3>
+      <p>Each login, view, reply and approval event is written to the audit log.</p>
+    </div>
+    <div class="feature-box">
+      <h3>Workflow-safe exchange</h3>
+      <p>Medication changes move through structured dashboards rather than informal messaging.</p>
+    </div>
+  </section>
+  <section class="panel panel-light auth-panel">
+    <h2>System access</h2>
+    <p class="muted">Use a role-specific demonstration account.</p>
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="alert">{{ messages[0] }}</div>
+      {% endif %}
+    {% endwith %}
+    <form method="post" class="auth-form">
+      <label>Username</label>
+      <input name="username" placeholder="prescriber1">
+      <label>Password</label>
+      <input type="password" name="password" placeholder="Password123!">
+      <button type="submit" class="btn btn-primary">Sign in securely</button>
+    </form>
+    <div class="demo-box">
+      <h3>Demo accounts</h3>
+      <div class="chip-grid">
+        {% for user in demo_accounts %}
+        <span class="chip">{{ user.username }}</span>
+        {% endfor %}
+      </div>
+      <p class="muted">Shared password: Password123!</p>
+    </div>
+    <p class="footnote">Synthetic data only · intended for simulation-based academic evaluation.</p>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,77 @@
+{
+  "scenario_summary": {
+    "Discharge planning": {
+      "tasks": 6,
+      "success_count": 6,
+      "blocked_count": 0,
+      "completion_rate": 100.0,
+      "mean_elapsed_ms": 10.25
+    },
+    "Governance and traceability": {
+      "tasks": 3,
+      "success_count": 2,
+      "blocked_count": 1,
+      "completion_rate": 66.7,
+      "mean_elapsed_ms": 9.349
+    },
+    "Medication reconciliation": {
+      "tasks": 5,
+      "success_count": 4,
+      "blocked_count": 1,
+      "completion_rate": 80.0,
+      "mean_elapsed_ms": 6.048
+    }
+  },
+  "role_outcomes": {
+    "Prescriber": {
+      "success": 4,
+      "blocked": 0
+    },
+    "Pharmacist": {
+      "success": 2,
+      "blocked": 0
+    },
+    "Nurse": {
+      "success": 4,
+      "blocked": 2
+    },
+    "Administrator": {
+      "success": 2,
+      "blocked": 0
+    }
+  },
+  "audit_count": 19,
+  "blocked_audit_events": 2,
+  "message_count": 5,
+  "case_status": "Approved for discharge handover",
+  "security_checks": {
+    "authentication_enforced": true,
+    "role_permissions_enforced": true,
+    "unauthorised_approve_blocked": true,
+    "unauthorised_audit_blocked": true,
+    "audit_log_populated": true,
+    "synthetic_identity_masking": true
+  },
+  "usability_findings": [
+    {
+      "heuristic": "Visibility of system status",
+      "severity": 2,
+      "finding": "Case status and role banner were visible throughout the workflow and helped orient task execution."
+    },
+    {
+      "heuristic": "Recognition rather than recall",
+      "severity": 2,
+      "finding": "Role-bound action buttons reduced memorisation demands, although escalation options for blocked actions should be clearer."
+    },
+    {
+      "heuristic": "Error prevention",
+      "severity": 3,
+      "finding": "RBAC prevented unsafe approvals; however, a more descriptive denial message would improve recovery and user understanding."
+    },
+    {
+      "heuristic": "Consistency and standards",
+      "severity": 1,
+      "finding": "Navigation, labels, and action placement were consistent across the dashboard, case page, and audit trail."
+    }
+  ]
+}

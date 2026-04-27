@@ -1,45 +1,98 @@
 {% extends 'base.html' %}
 {% block body %}
 <div class="shell">
+
+  <!-- HEADER -->
   <header class="topbar">
     <div>
       <h1>Secure Medication Communication Prototype</h1>
       <p>Role-aware dashboard for medication communication</p>
     </div>
-    <div class="user-pill">{{ current_user.full_name }} · {{ current_user.role }}</div>
+
+    <div class="user-pill">
+      {% if current_user %}
+      {{ current_user.full_name }} · {{ current_user.role }}
+      {% endif %}
+
+      <a class="btn btn-secondary" href="/logout">Sign out</a>
+    </div>
+
+    <div>
+      {% if current_user and current_user.role == 'Administrator' %}
+      <a class="btn btn-primary" href="/audit">Open audit trail</a>
+      {% endif %}
+    </div>
   </header>
-  <main class="dashboard-grid">
-    <section class="panel panel-light wide">
-      <h2>Open medication communication cases</h2>
+
+  <main>
+
+    <!-- BACK BUTTON -->
+    <div style="margin-bottom: 15px;">
+      <a class="btn btn-secondary" href="javascript:history.back()">
+        ← Back
+      </a>
+    </div>
+
+    <!-- 🔍 SEARCH + PATIENT TABLE -->
+    <section class="panel panel-light">
+
+      <!-- SEARCH -->
+      {% if 'dashboard.view' in current_user.permissions %}
+      <div style="margin-bottom:20px;">
+        <h2>Search patient records</h2>
+
+        <form method="GET" action="{{ url_for('dashboard') }}">
+          <input type="text" name="search" placeholder="Search by patient name">
+          <button class="btn btn-primary" type="submit">Search</button>
+        </form>
+      </div>
+      {% endif %}
+
+      <!-- TABLE -->
+      <h2>Patient records</h2>
+
       <table class="case-table">
         <thead>
-          <tr><th>Alias</th><th>Ward</th><th>Risk</th><th>Status</th><th>Action</th></tr>
+          <tr>
+            <th>Name</th>
+            <th>Date of Birth</th>
+            <th>Address</th>
+            <th>Ward</th>
+            <th>Risk</th>
+            <th>Allergies</th>
+            <th>Action</th>
+          </tr>
         </thead>
+
         <tbody>
+          {% if cases %}
           {% for case in cases %}
           <tr>
             <td>{{ case.patient_alias }}</td>
+            <td>{{ case.date_of_birth }}</td>
+            <td>{{ case.address }}</td>
             <td>{{ case.ward }}</td>
             <td>{{ case.risk_level }}</td>
-            <td><span class="status">{{ case.status }}</span></td>
-            <td><a class="btn btn-secondary" href="{{ url_for('case_view', case_id=case.id) }}">Open case</a></td>
+            <td>{{ case.allergies }}</td>
+            <td>
+              <a class="btn btn-secondary" href="{{ url_for('case_view', id=case.id) }}">
+                Select patient
+              </a>
+            </td>
           </tr>
           {% endfor %}
+          {% else %}
+          <tr>
+            <td colspan="6" style="text-align:center;">
+              No patient found — please refine your search
+            </td>
+          </tr>
+          {% endif %}
         </tbody>
       </table>
+
     </section>
-    <section class="panel panel-light sidebar">
-      <h2>Role permissions</h2>
-      <ul class="bullet-list">
-        {% for permission in current_user.permissions %}
-        <li>{{ permission }}</li>
-        {% endfor %}
-      </ul>
-      {% if 'audit.view' in current_user.permissions %}
-        <a class="btn btn-primary" href="{{ url_for('audit_view') }}">Open audit trail</a>
-      {% endif %}
-      <a class="btn btn-secondary" href="{{ url_for('logout') }}">Sign out</a>
-    </section>
+
   </main>
 </div>
 {% endblock %}

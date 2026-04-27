@@ -1,0 +1,8 @@
+<form method="post">
+  <input name="query">
+  <button>Search</button>
+</form>
+
+{% for user in results %}
+<p>{{ user.full_name }} - {{ user.role }}</p>
+{% endfor %}
